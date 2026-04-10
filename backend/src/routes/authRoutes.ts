@@ -7,5 +7,6 @@ const r = Router();
 r.post('/register', authLimiter, auth.registerTrainer);
 r.post('/login', authLimiter, auth.login);
 r.post('/refresh', authLimiter, auth.refresh);
+r.post('/logout', auth.logout);
 
 export default r;

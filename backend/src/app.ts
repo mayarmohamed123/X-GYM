@@ -1,9 +1,10 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
+import rateLimit from 'express-rate-limit';
 import { env } from './config/env.js';
 import { errorHandler } from './middleware/errorHandler.js';
-
 import authRoutes from './routes/authRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 import memberRoutes from './routes/memberRoutes.js';
@@ -17,7 +18,16 @@ import trainerRoutes from './routes/trainerRoutes.js';
 
 export const app = express();
 
+const globalLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 100,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many requests, try again later' },
+});
+
 app.use(helmet());
+app.use(globalLimiter);
 app.use(
   cors({
     origin: env.corsOrigin,
@@ -25,6 +35,7 @@ app.use(
   })
 );
 app.use(express.json({ limit: '1mb' }));
+app.use(cookieParser());
 
 app.get('/health', (_req, res) => res.json({ ok: true }));
 

@@ -1,40 +1,41 @@
 const API = import.meta.env.VITE_API_URL ?? 'http://localhost:4000'
 
 const ACCESS = 'xgym_access'
-const REFRESH = 'xgym_refresh'
+
+// In-memory storage for the access token
+let _accessToken: string | null = localStorage.getItem(ACCESS)
 
 export function getAccessToken() {
-  return localStorage.getItem(ACCESS)
+  return _accessToken
 }
 
 export function getRefreshToken() {
-  return localStorage.getItem(REFRESH)
+  // Refresh token is now handled by HttpOnly cookies
+  return null
 }
 
-export function setTokens(access: string, refresh: string) {
+export function setTokens(access: string, refresh?: string) {
+  _accessToken = access
   localStorage.setItem(ACCESS, access)
-  localStorage.setItem(REFRESH, refresh)
 }
 
 export function clearTokens() {
+  _accessToken = null
   localStorage.removeItem(ACCESS)
-  localStorage.removeItem(REFRESH)
 }
 
 async function tryRefresh(): Promise<boolean> {
-  const rt = getRefreshToken()
-  if (!rt || rt === 'undefined') return false
   try {
     const res = await fetch(`${API}/auth/refresh`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refreshToken: rt }),
+      credentials: 'include',
     })
     if (!res.ok) return false
     const json = await res.json()
     
     if (json.status === 'success' && json.data) {
-      setTokens(json.data.accessToken, json.data.refreshToken)
+      setTokens(json.data.accessToken)
       return true
     }
     return false
@@ -42,7 +43,6 @@ async function tryRefresh(): Promise<boolean> {
     return false
   }
 }
-
 
 export class ApiError extends Error {
   status: number
@@ -63,19 +63,19 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     headers.set('Content-Type', 'application/json')
   }
 
-  const doFetch = () =>
-    fetch(`${API}${path}`, {
-      ...init,
-      headers,
-    })
+  const resOptions: RequestInit = {
+    ...init,
+    headers,
+    credentials: 'include', // Ensure cookies are sent (for refresh token)
+  }
 
-  let res = await doFetch()
+  let res = await fetch(`${API}${path}`, resOptions)
 
   if (res.status === 401 && !path.startsWith('/auth/')) {
     const ok = await tryRefresh()
     if (ok) {
       headers.set('Authorization', `Bearer ${getAccessToken()}`)
-      res = await fetch(`${API}${path}`, { ...init, headers })
+      res = await fetch(`${API}${path}`, { ...resOptions, headers })
     }
   }
 
@@ -93,7 +93,6 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     }
     
     if (jsend.status === 'fail') {
-      // Fail status (client error) - data contains error payload
       const msg =
         typeof jsend.data === 'object' && jsend.data
           ? Object.values(jsend.data as Record<string, unknown>).join(', ')
@@ -102,11 +101,9 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     }
     
     if (jsend.status === 'error') {
-      // Error status (server error) - message contains description
       throw new ApiError(res.status, jsend.message || 'Server error', jsend)
     }
   }
-
 
   if (!res.ok) {
     const msg =

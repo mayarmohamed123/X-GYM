@@ -1,10 +1,12 @@
 import { Router } from 'express';
 import * as ctrl from '../controllers/userController.js';
 import { authenticate, requireRole } from '../middleware/auth.js';
+import { auditLog } from '../middleware/auditMiddleware.js';
 
 const r = Router();
 
 r.use(authenticate, requireRole('ADMIN'));
+r.use(auditLog('USER'));
 
 r.post('/', ctrl.createUser);
 r.get('/', ctrl.listUsers);

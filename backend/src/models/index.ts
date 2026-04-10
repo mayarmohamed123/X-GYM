@@ -6,6 +6,7 @@ import { Payment } from './Payment.js';
 import { Attendance } from './Attendance.js';
 import { GymClass } from './GymClass.js';
 import { Expense } from './Expense.js';
+import { AuditLog } from './AuditLog.js';
 
 User.belongsTo(User, { as: 'creator', foreignKey: 'createdBy' });
 
@@ -27,4 +28,7 @@ Attendance.belongsTo(Member, { foreignKey: 'memberId' });
 Trainer.hasMany(GymClass, { foreignKey: 'trainerId' });
 GymClass.belongsTo(Trainer, { foreignKey: 'trainerId' });
 
-export { User, Trainer, Member, Subscription, Payment, Attendance, GymClass, Expense };
+AuditLog.belongsTo(User, { foreignKey: 'userId' });
+User.hasMany(AuditLog, { foreignKey: 'userId' });
+
+export { User, Trainer, Member, Subscription, Payment, Attendance, GymClass, Expense, AuditLog };

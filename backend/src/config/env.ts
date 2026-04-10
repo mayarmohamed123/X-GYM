@@ -21,8 +21,8 @@ export const env = {
     name: process.env.DB_NAME ?? 'xgym',
   },
   jwt: {
-    accessSecret: required('JWT_ACCESS_SECRET', 'dev-access-secret-change-in-production-min-32'),
-    refreshSecret: required('JWT_REFRESH_SECRET', 'dev-refresh-secret-change-in-production-min-32'),
+    accessSecret: required('JWT_ACCESS_SECRET'),
+    refreshSecret: required('JWT_REFRESH_SECRET'),
     accessExpires: process.env.JWT_ACCESS_EXPIRES ?? '15m',
     refreshExpires: process.env.JWT_REFRESH_EXPIRES ?? '7d',
   },
