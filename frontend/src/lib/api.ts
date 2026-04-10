@@ -10,11 +10,10 @@ export function getAccessToken() {
 }
 
 export function getRefreshToken() {
-  // Refresh token is now handled by HttpOnly cookies
   return null
 }
 
-export function setTokens(access: string, refresh?: string) {
+export function setTokens(access: string) {
   _accessToken = access
   localStorage.setItem(ACCESS, access)
 }

@@ -4,7 +4,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { clearTokens, getAccessToken, setTokens, api } from '@/lib/api'
+import { clearTokens, setTokens, api } from '@/lib/api'
 import type { User as AuthUser } from '@/types/auth'
 import { AuthContext } from './auth-context-core'
 

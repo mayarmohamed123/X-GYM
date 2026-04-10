@@ -12,6 +12,7 @@ r.post('/', ctrl.createUser);
 r.get('/', ctrl.listUsers);
 r.put('/:id/approve', ctrl.approveUser);
 r.put('/:id/reject', ctrl.rejectUser);
+r.put('/:id/ban', ctrl.banUser);
 r.delete('/:id', ctrl.deleteUser);
 
 export default r;

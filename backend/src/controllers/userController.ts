@@ -84,7 +84,22 @@ export async function deleteUser(req: AuthRequest, res: Response, next: NextFunc
     if (e.message === 'User not found') {
       return sendFail(res, { id: e.message }, 404);
     }
-    next(e);
   }
 }
 
+export async function banUser(req: AuthRequest, res: Response, next: NextFunction) {
+  try {
+    const id = Number(req.params.id);
+    if (id === req.dbUser!.id) {
+      return sendFail(res, { id: 'You cannot ban yourself' }, 400);
+    }
+
+    const user = await UserService.updateStatus(id, 'BANNED');
+    return sendSuccess(res, { user });
+  } catch (e: any) {
+    if (e.message === 'User not found') {
+      return sendFail(res, { id: e.message }, 404);
+    }
+    next(e);
+  }
+}

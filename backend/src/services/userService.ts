@@ -47,7 +47,7 @@ export class UserService {
     });
   }
 
-  static async updateStatus(id: number, status: 'ACTIVE' | 'REJECTED' | 'PENDING') {
+  static async updateStatus(id: number, status: 'ACTIVE' | 'REJECTED' | 'PENDING' | 'BANNED') {
     const user = await User.findByPk(id);
     if (!user) {
       throw new Error('User not found');

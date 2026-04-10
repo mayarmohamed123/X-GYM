@@ -5,7 +5,7 @@ export interface User {
   name: string
   email: string
   role: Role
-  status: 'ACTIVE' | 'PENDING' | 'REJECTED'
+  status: 'ACTIVE' | 'PENDING' | 'REJECTED' | 'BANNED'
   specialization?: string
   createdAt: string
   updatedAt: string

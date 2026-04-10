@@ -49,9 +49,10 @@ export function UsersPage() {
   })
 
   const actMut = useMutation({
-    mutationFn: ({ id, action }: { id: number; action: 'approve' | 'reject' }) => userService.act(id, action),
+    mutationFn: ({ id, action }: { id: number; action: 'approve' | 'reject' | 'ban' }) => userService.act(id, action),
     onSuccess: (_, variables) => {
-      toast(variables.action === 'approve' ? 'تمت الموافقة' : 'تم الرفض', 'success')
+      const msgs = { approve: 'تمت الموافقة', reject: 'تم الرفض', ban: 'تم حظر المستخدم' }
+      toast(msgs[variables.action], 'success')
       qc.invalidateQueries({ queryKey: ['users'] })
     },
     onError: (e) => toast(e instanceof ApiError ? e.message : 'فشل الطلب', 'error'),
@@ -138,30 +139,43 @@ export function UsersPage() {
                   </td>
                   <td className="p-3">{u.role}</td>
                   <td className="p-3">
-                    <Badge>{u.status}</Badge>
+                    <Badge variant={u.status === 'BANNED' ? 'destructive' : 'default'}>{u.status}</Badge>
                   </td>
                   <td className="p-3">
-                    {u.role === 'TRAINER' && u.status === 'PENDING' && (
-                      <div className="flex flex-wrap gap-1">
-                        <Button 
-                          type="button" 
-                          size="sm" 
-                          disabled={actMut.isPending}
-                          onClick={() => actMut.mutate({ id: u.id, action: 'approve' })}
-                        >
-                          موافقة
-                        </Button>
+                    <div className="flex flex-wrap gap-1">
+                      {u.role === 'TRAINER' && u.status === 'PENDING' && (
+                        <>
+                          <Button 
+                            type="button" 
+                            size="sm" 
+                            disabled={actMut.isPending}
+                            onClick={() => actMut.mutate({ id: u.id, action: 'approve' })}
+                          >
+                            موافقة
+                          </Button>
+                          <Button 
+                            type="button" 
+                            size="sm" 
+                            variant="destructive" 
+                            disabled={actMut.isPending}
+                            onClick={() => actMut.mutate({ id: u.id, action: 'reject' })}
+                          >
+                            رفض
+                          </Button>
+                        </>
+                      )}
+                      {u.status === 'ACTIVE' && u.id !== user?.id && (
                         <Button 
                           type="button" 
                           size="sm" 
                           variant="destructive" 
                           disabled={actMut.isPending}
-                          onClick={() => actMut.mutate({ id: u.id, action: 'reject' })}
+                          onClick={() => actMut.mutate({ id: u.id, action: 'ban' })}
                         >
-                          رفض
+                          حظر
                         </Button>
-                      </div>
-                    )}
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}

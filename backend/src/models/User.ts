@@ -33,7 +33,7 @@ User.init(
       allowNull: false,
     },
     status: {
-      type: DataTypes.ENUM('ACTIVE', 'PENDING', 'REJECTED'),
+      type: DataTypes.ENUM('ACTIVE', 'PENDING', 'REJECTED', 'BANNED'),
       allowNull: false,
       defaultValue: 'ACTIVE',
     },

@@ -14,7 +14,7 @@ export const userService = {
     })
   },
 
-  act: async (id: number, action: 'approve' | 'reject') => {
+  act: async (id: number, action: 'approve' | 'reject' | 'ban') => {
     return api(`/users/${id}/${action}`, {
       method: 'PUT',
     })
