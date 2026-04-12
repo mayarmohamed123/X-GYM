@@ -26,5 +26,5 @@ export const env = {
     accessExpires: process.env.JWT_ACCESS_EXPIRES ?? '15m',
     refreshExpires: process.env.JWT_REFRESH_EXPIRES ?? '7d',
   },
-  corsOrigin: process.env.CORS_ORIGIN ?? 'http://localhost:5174',
+  corsOrigin: process.env.CORS_ORIGIN ?? 'http://localhost:5173',
 };

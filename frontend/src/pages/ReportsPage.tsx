@@ -119,7 +119,7 @@ export function ReportsPage() {
           <CardTitle>زيارات يومية</CardTitle>
         </CardHeader>
         <CardContent className="h-72 w-full">
-          <ResponsiveContainer width="100%" height="100%">
+          <ResponsiveContainer width="100%" height={288} minWidth={0} debounce={50}>
             <BarChart data={chartData}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="day" tick={{ fontSize: 10 }} />

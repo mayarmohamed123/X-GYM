@@ -20,20 +20,20 @@ export const app = express();
 
 const globalLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 100,
+  max: 1000,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many requests, try again later' },
 });
 
-app.use(helmet());
-app.use(globalLimiter);
 app.use(
   cors({
     origin: env.corsOrigin,
     credentials: true,
   })
 );
+app.use(helmet());
+app.use(globalLimiter);
 app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
 
