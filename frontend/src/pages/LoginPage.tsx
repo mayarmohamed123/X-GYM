@@ -28,7 +28,7 @@ export function LoginPage() {
     onSuccess: async (data) => {
       setSession(data.user, data.accessToken, data.refreshToken)
       toast('تم تسجيل الدخول بنجاح', 'success')
-      navigate('/', { replace: true })
+      navigate('/dashboard', { replace: true })
     },
     onError: (e) => {
       const msg = e instanceof ApiError ? e.message : 'تعذر تسجيل الدخول'
@@ -43,7 +43,9 @@ export function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
       <Card className="w-full max-w-md border-slate-200/60 shadow-xl">
         <CardHeader className="space-y-1 text-center">
+          <Link to="/">
           <div className="mb-2 text-3xl font-black tracking-tighter text-primary">X-GYM</div>
+          </Link>
           <CardTitle className="text-xl font-bold">تسجيل الدخول للنظام</CardTitle>
           <p className="text-sm text-slate-500">أدخل بياناتك للوصول إلى لوحة التحكم</p>
         </CardHeader>

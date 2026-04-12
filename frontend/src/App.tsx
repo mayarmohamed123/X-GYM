@@ -13,16 +13,18 @@ import { ReportsPage } from '@/pages/ReportsPage'
 import { ClassesPage } from '@/pages/ClassesPage'
 import { ExpensesPage } from '@/pages/ExpensesPage'
 import { UsersPage } from '@/pages/UsersPage'
+import Index from '@/pages/Index'
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/" element={<Index />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route element={<RequireAuth />}>
           <Route element={<AppShell />}>
-            <Route index element={<DashboardPage />} />
+            <Route path="dashboard" element={<DashboardPage />} />
             <Route path="members" element={<MembersPage />} />
             <Route path="members/:id" element={<MemberDetailPage />} />
             <Route path="subscriptions" element={<SubscriptionsPage />} />

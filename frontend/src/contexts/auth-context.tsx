@@ -43,7 +43,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await api('/auth/logout', { method: 'POST' })
     } catch {
-      // Ignore if logout fails on server
+     // 
     }
     clearTokens()
     persistUser(null)
